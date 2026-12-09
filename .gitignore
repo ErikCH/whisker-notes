@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Nuxt
+.nuxt/
+.output/
+.data/
+dist/
+
+# Amplify (added again by the CLI, kept here so a reset stays clean)
+.amplify/
+.secrets/
+amplify.local.json
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs and OS files
+*.log
+.DS_Store

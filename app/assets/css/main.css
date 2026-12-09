@@ -1,0 +1,601 @@
+/* Whisker Notes. Plain CSS, Baseline Widely available, newer features behind @supports. */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(oklch(98.5% 0.008 75), oklch(19% 0.012 60));
+  --surface: light-dark(oklch(100% 0 0), oklch(24% 0.014 60));
+  --surface-sunk: light-dark(oklch(95.5% 0.012 70), oklch(28% 0.016 60));
+  --text: light-dark(oklch(24% 0.02 50), oklch(94% 0.01 70));
+  --text-muted: light-dark(oklch(50% 0.02 55), oklch(72% 0.015 65));
+  --border: light-dark(oklch(90% 0.012 70), oklch(34% 0.016 60));
+  --accent: oklch(66% 0.16 42);
+  --accent-strong: light-dark(oklch(56% 0.17 40), oklch(74% 0.14 45));
+  --accent-soft: light-dark(oklch(94% 0.04 50), oklch(32% 0.06 45));
+  --danger: light-dark(oklch(52% 0.19 25), oklch(70% 0.16 25));
+  --focus: oklch(62% 0.17 250);
+
+  --radius: 14px;
+  --radius-small: 8px;
+  --shadow: 0 1px 2px oklch(20% 0.02 50 / 0.06), 0 8px 24px oklch(20% 0.02 50 / 0.06);
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Layout */
+
+.shell {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: 2rem;
+}
+
+.brand {
+  display: flex;
+  gap: 0.875rem;
+  align-items: center;
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 0;
+    color: var(--text-muted);
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  margin-block-end: 1.5rem;
+}
+
+.search {
+  flex: 1 1 260px;
+
+  input {
+    width: 100%;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.status,
+.empty {
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.empty .button {
+  margin-block-start: 0.5rem;
+}
+
+/* Controls */
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  transition: border-color 150ms ease;
+
+  &:hover {
+    border-color: var(--text-muted);
+  }
+
+  &:focus-visible {
+    outline-offset: 0;
+    border-color: var(--focus);
+  }
+
+  &:user-invalid {
+    border-color: var(--danger);
+  }
+}
+
+textarea {
+  resize: vertical;
+}
+
+@supports (field-sizing: content) {
+  textarea {
+    field-sizing: content;
+    min-block-size: 3lh;
+    max-block-size: 12lh;
+  }
+}
+
+.button {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5625rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;
+
+  &:hover {
+    background: var(--surface-sunk);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.6;
+  }
+}
+
+.button--primary {
+  color: white;
+  background: var(--accent);
+  border-color: transparent;
+
+  &:hover {
+    background: var(--accent-strong);
+  }
+}
+
+.button--ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.button--danger {
+  color: white;
+  background: var(--danger);
+  border-color: transparent;
+
+  &:hover {
+    background: var(--danger);
+    filter: brightness(1.08);
+  }
+}
+
+.button--small {
+  padding: 0.3125rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.button--icon {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.chip {
+  position: relative;
+
+  span {
+    display: inline-block;
+    padding: 0.375rem 0.875rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  input:checked + span {
+    color: var(--accent-strong);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  input:focus-visible + span {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Note card */
+
+.card {
+  container-type: inline-size;
+  overflow: clip;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card__photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-sunk);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.card__photo--empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 7;
+  background: linear-gradient(135deg,
+    oklch(from var(--accent) l c var(--cat-hue) / 0.22),
+    oklch(from var(--accent) l c calc(var(--cat-hue) + 40) / 0.08));
+
+  span {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: oklch(from var(--accent) var(--initial-lightness, 50%) c var(--cat-hue));
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .card__photo--empty {
+    --initial-lightness: 80%;
+  }
+}
+
+@supports not (color: oklch(from red l c h)) {
+  .card__photo--empty {
+    background: var(--accent-soft);
+
+    span {
+      color: var(--accent-strong);
+    }
+  }
+}
+
+.alt-badge {
+  position: absolute;
+  inset-block-end: 0.625rem;
+  inset-inline-start: 0.625rem;
+  max-inline-size: calc(100% - 1.25rem);
+
+  summary {
+    display: inline-block;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: white;
+    cursor: pointer;
+    list-style: none;
+    background: oklch(20% 0 0 / 0.72);
+    border-radius: 6px;
+    backdrop-filter: blur(6px);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  p {
+    padding: 0.5rem 0.625rem;
+    margin: 0.375rem 0 0;
+    font-size: 0.875rem;
+    color: white;
+    background: oklch(20% 0 0 / 0.82);
+    border-radius: var(--radius-small);
+    backdrop-filter: blur(6px);
+  }
+}
+
+.card__body {
+  padding: 1rem 1.125rem 0.25rem;
+
+  h2 {
+    margin: 0.25rem 0 0.375rem;
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+}
+
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.cat-tag {
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+
+.card__text {
+  margin: 0;
+  color: var(--text-muted);
+  white-space: pre-line;
+}
+
+.card__actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+
+.card__confirm {
+  margin-inline-end: auto;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+@container (min-width: 420px) {
+  .card__body h2 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Dialog */
+
+.note-dialog {
+  inline-size: min(100% - 2rem, 520px);
+  max-block-size: calc(100dvh - 2rem);
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: 0 24px 64px oklch(15% 0.02 50 / 0.28);
+
+  &::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: oklch(20% 0.02 50 / 0.45);
+    backdrop-filter: blur(3px);
+  }
+}
+
+/* Stop scrolling inside the dialog or over the backdrop from moving the page behind it. */
+.note-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .note-dialog[open] {
+    animation: dialog-in 180ms ease-out;
+  }
+
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+  }
+}
+
+.note-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.note-form__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h1 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+}
+
+.note-form__actions {
+  display: flex;
+  gap: 0.625rem;
+  justify-content: flex-end;
+  padding-block-start: 0.5rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+
+  > label,
+  .field__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+}
+
+.field__hint {
+  color: var(--text-muted);
+}
+
+.dropzone {
+  display: grid;
+  gap: 0.125rem;
+  place-items: center;
+  padding: 1.5rem;
+  cursor: pointer;
+  background: var(--surface-sunk);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  transition: border-color 150ms ease;
+
+  span {
+    font-weight: 600;
+    color: var(--accent-strong);
+  }
+
+  small {
+    color: var(--text-muted);
+  }
+
+  &:hover,
+  &:focus-within {
+    border-color: var(--accent);
+  }
+}
+
+.photo-preview {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+
+  img {
+    inline-size: 100%;
+    max-block-size: 220px;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+}
+
+.form-error {
+  padding: 0.625rem 0.75rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--danger);
+  background: light-dark(oklch(96% 0.03 25), oklch(28% 0.05 25));
+  border-radius: var(--radius-small);
+}
+
+/* View transitions for adding and removing notes. app.vue only starts one when
+   document.startViewTransition exists and reduced motion is off. */
+
+:root {
+  /* Only the cards move, so skip the full-page snapshot and keep the page clickable. */
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+.card {
+  view-transition-class: note;
+}
+
+::view-transition-group(.note) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition-new(.note):only-child {
+  animation: note-in 280ms ease-out;
+}
+
+::view-transition-old(.note):only-child {
+  animation: note-out 200ms ease-in;
+}
+
+@keyframes note-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@keyframes note-out {
+  to {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,17 @@
+// Put this "auth" object inside the "backend" block of amplify.jsonc.
+// An auth block you write replaces the defaults, so emailAndPassword is turned
+// off on purpose: GitHub is the only way in.
+// clientSecret must stay a ${env:...} reference. The real secret goes in
+// .secrets/client_secrets.env locally, and `aws amplifygen3 var set` for preview.
+{
+  "auth": {
+    "appName": "Whisker Notes",
+    "emailAndPassword": { "enabled": false },
+    "socialProviders": {
+      "github": {
+        "clientId": "YOUR_GITHUB_CLIENT_ID",
+        "clientSecret": "${env:GITHUB_CLIENT_SECRET}"
+      }
+    }
+  }
+}
